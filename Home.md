@@ -1,1 +1,17 @@
 Welcome to the typify wiki!
+
+- [Install](Install)
+- [Language](Language)
+- [Classes](Classes)
+- [Terms and counts](Terms-and-counts)
+- [Primitives and state](Primitives-and-state)
+- [Rules and plans](Rules-and-plans)
+- [Trees](Trees)
+- [Questions](Questions)
+- [Emission](Emission)
+- [Diagnostics](Diagnostics)
+- [Command line](Command-line)
+- [Test your own host](Test-your-own-host)
+- [Contributing](Contributing)
+- [Examples](Examples)
+- [Changelog](Changelog)
