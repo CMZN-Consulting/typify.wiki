@@ -65,6 +65,8 @@ Typify is defined independently of its reference host, by three things:
 - its own string domain: sequences of Unicode code points, so that no host's string model leaks into the language;
 - a public corpus in the repository, `test/corpus/`, of verdicts, terms, plans and answers, whose expected values never come from the reader under test and are each tagged with their provenance.
 
+[Metalogic](Metalogic) states the mechanized Lean 4 model and proved laws for the facts-only v1 fragment.
+
 Racket is the current reference host, and the release script pins Racket 9.3 by the installer's hash. Any host that passes the corpus may replace Racket, and the language does not change (see [Test your own host](Test-your-own-host)). Users never need Racket: the reader ships with its own runtime in an archive directory, `typify/`, and needs no Racket installed (see [Install](Install)).
 
 Typify has two defining languages, named on [Contributing](Contributing). The reader's host language supplies the line shapes and the term syntax, the meta forms, module reading, the nine library functions with their error cases, and the normalization order: each term left to right, innermost first, with that term's first failure reported. Beyond the normalization of one term, the reader reports every error it finds (see [Commands](#commands)). Each consumer's host language supplies the execution of its primitives and nothing else. There are no host predicates: what a host has tested about the filesystem reaches `plan` as a facts file, and reaches `tree` the same way when a declaration carries a `guard` or a `reads` line (see below).

@@ -43,6 +43,8 @@ curl.exe -fLO https://github.com/CMZN-Consulting/typify/releases/download/v1.0.0
 
 A browser download works too. On macOS and Windows it may make the system stop or warn before the first run; see [What macOS and Windows may show](#what-macos-and-windows-may-show).
 
+Each release also publishes the same four verified archives and their `<platform>.MANIFEST.txt` files as OCI artifacts on [GitHub Packages](https://github.com/orgs/CMZN-Consulting/packages?repo_name=typify) (`ghcr.io/cmzn-consulting/typify-linux-x86_64:v1.0.0`, `typify-linux-aarch64:v1.0.0`, `typify-macos-aarch64:v1.0.0`, `typify-windows-x86_64:v1.0.0`, and the multi-platform index `ghcr.io/cmzn-consulting/typify:v1.0.0`), pullable via `oras pull ghcr.io/cmzn-consulting/typify-linux-x86_64:v1.0.0` and verified by the exact same attestation and manifest checks below.
+
 ## Unpack and run
 
 Verify the archive before you rely on it ([Verify a download](#verify-a-download)). Unpack into a new, empty directory that does not hold the archive: the check on the unpacked tree counts anything beside `typify/` as an extra entry. On Linux and macOS (use your platform's archive name):
