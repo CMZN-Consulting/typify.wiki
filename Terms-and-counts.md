@@ -1,4 +1,4 @@
-As of v1.0.0
+As of v1.0.1
 
 A program's meaning is a list of terms. This page covers how a term is written, how a language declares the constructors its terms use, how every form builds a term, how examples are run, which constructors are facts and which are effects, and how `count`, `default`, `restricts!` and `order` decide what a program must hold. For the classes that the arguments belong to, see [Classes](Classes).
 

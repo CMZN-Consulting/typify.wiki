@@ -1,4 +1,4 @@
-As of v1.0.0
+As of v1.0.1
 
 See [Metalogic](Metalogic) for the modeled fragment, sort domains, and symbol key.
 
@@ -10,5 +10,5 @@ $$
 
 **Boundary example.** Under $\mathsf{d}_{\mathsf{base}}$ (`is : person = "ada" | "ben"`, `form : member : <person>`, `does : member <person>`), `member : ada` is accepted with `["member", "ada"]`, whereas `member : unknown` fails class membership (`E_CLASS`), and a binary declaration whose left literal `"a="` overlaps its separator `"=="` fails $\mathsf{WFDecl}$ (`E_CLASS_OVERLAP`) so first-occurrence recognition cannot diverge from declarative derivation.
 
-- [Statement](https://github.com/CMZN-Consulting/typify/blob/2f698800995a39f334ed2d3f66d6dc1baa0ec21c/lean/TypifyMetalogic/FormalityStatement.lean)
-- [Proof](https://github.com/CMZN-Consulting/typify/blob/2f698800995a39f334ed2d3f66d6dc1baa0ec21c/lean/TypifyMetalogic/FormalityProof.lean)
+- [Statement](https://github.com/CMZN-Consulting/typify/blob/5631da6a18296fdaf2c0863822615d4495476915/lean/TypifyMetalogic/FormalityStatement.lean)
+- [Proof](https://github.com/CMZN-Consulting/typify/blob/5631da6a18296fdaf2c0863822615d4495476915/lean/TypifyMetalogic/FormalityProof.lean)

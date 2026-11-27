@@ -1,4 +1,4 @@
-As of v1.0.0
+As of v1.0.1
 
 This page works through two complete languages, from the declaration to what the reader prints. Catalog shows classes, terms, counts, questions, diagnostics and the tree view. Mounts adds a stacking cell, primitives, a rule and an invariant, and shows a plan with its predicted state. Every concept links to the page that owns it.
 

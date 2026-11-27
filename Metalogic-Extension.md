@@ -1,4 +1,4 @@
-As of v1.0.0
+As of v1.0.1
 
 See [Metalogic](Metalogic) for the modeled fragment, sort domains, and symbol key.
 
@@ -10,5 +10,5 @@ $$
 
 **Boundary example.** Adding `term : knows : person peer`, `form : knows : <person> = <peer>`, and `does : knows <person> <peer>` to $\mathsf{d}_{\mathsf{base}}$ preserves `member : ada` (`[["member", "ada"]]`) and turns `knows : ada = ben` from rejected (`E_FORM_NONE`) into `["knows", "ada", "ben"]` (`[["member", "ada"], ["knows", "ada", "ben"]]` on the two-line program), whereas reusing the existing verb `member` violates $\mathsf{FreshExt}$ and is rejected at declaration load (`E_FORM_SHADOW`).
 
-- [Statement](https://github.com/CMZN-Consulting/typify/blob/2f698800995a39f334ed2d3f66d6dc1baa0ec21c/lean/TypifyMetalogic/ExtensionStatement.lean)
-- [Proof](https://github.com/CMZN-Consulting/typify/blob/2f698800995a39f334ed2d3f66d6dc1baa0ec21c/lean/TypifyMetalogic/ExtensionProof.lean)
+- [Statement](https://github.com/CMZN-Consulting/typify/blob/5631da6a18296fdaf2c0863822615d4495476915/lean/TypifyMetalogic/ExtensionStatement.lean)
+- [Proof](https://github.com/CMZN-Consulting/typify/blob/5631da6a18296fdaf2c0863822615d4495476915/lean/TypifyMetalogic/ExtensionProof.lean)

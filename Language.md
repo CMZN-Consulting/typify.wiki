@@ -1,4 +1,4 @@
-As of v1.0.0
+As of v1.0.1
 
 This page is an overview of the language. Each section links to the page that owns its topic.
 

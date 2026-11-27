@@ -1,4 +1,4 @@
-As of v1.0.0
+As of v1.0.1
 
 A class is a set of strings. A placeholder in a form takes the class of the same name, and the reader checks every capture against that class. Classes also give the argument types of terms and primitives and the placeholders of file templates; see [Terms and counts](Terms-and-counts), [Primitives and state](Primitives-and-state) and [Trees](Trees).
 

@@ -1,4 +1,4 @@
-As of v1.0.0
+As of v1.0.1
 
 Racket is Typify's current reference host. The reader is a Racket package, and the archives on the [Install](Install) page are built with it. Racket is not the definition of the language. A reader built on another host can replace it, and this page says what that reader must supply and how it is tested.
 

@@ -1,4 +1,4 @@
-As of v1.0.0
+As of v1.0.1
 
 **Typify** declares line-oriented languages, checks their programs, emits constrained grammars, and builds their meanings as structured data.
 

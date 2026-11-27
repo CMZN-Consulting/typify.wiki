@@ -1,4 +1,4 @@
-As of v1.0.0
+As of v1.0.1
 
 `typify emit` writes a declared language's grammar as data. A program other than the reader, written in any language, can then know which lines are well formed in the language. The first concrete use is constrained decoding.
 

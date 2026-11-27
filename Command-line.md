@@ -1,4 +1,4 @@
-As of v1.0.0
+As of v1.0.1
 
 The reader is one executable, `typify`. The examples on this page call it `typify`. In an unpacked release it is `typify/bin/typify`, or `typify/bin/typify.exe` on Windows; see [Install](Install).
 
@@ -16,6 +16,8 @@ typify ask DECLARATIONS LANGUAGE WORD
 typify emit DECLARATIONS LANGUAGE
 typify emit DECLARATIONS LANGUAGE --gbnf
 typify emit Typify
+typify fmt DECLARATIONS [--write | --check]
+typify fmt DECLARATIONS LANGUAGE PROGRAM [--write | --check]
 typify --version
 ```
 
@@ -367,9 +369,20 @@ Exit status: `0` clean, `1` on errors in what was read, a failed declaration inc
 
 Prints the grammar of the meta language, the language that declaration files are written in: JSON by default and under `--json`, GBNF under `--gbnf`, as `emit` does for any language. It takes no declaration file. Its output is a grammar, not declaration source, and `typify check` refuses it. The meta language's self-declaration, `typify.typify`, is written by the release build into every archive at `typify/share/typify.typify`, beside `bin/`, and checked with `typify check typify/share/typify.typify --json`. See [Emission](Emission#the-meta-language).
 
+### `typify fmt DECLARATIONS [LANGUAGE PROGRAM] [--write | --check]`
+
+Prints an accepted declarations file or program in canonical form on standard output, replaces the file in place with `--write`, or checks whether its bytes are already canonical with `--check` (exiting `0` when canonical, or `1` and printing `<path>:<line>: not in canonical form` at the first line that differs). It takes neither `--json` nor a diagnostic projection flag. A text that `check` refuses gets `check`'s diagnostics on standard error and `check`'s exit status (`1` or `2`), with empty standard output and no file written (`N_CLASS_EMPTY` notes are suppressed). A program whose governing body declares a comment prefix containing a space or horizontal tab is refused with exit status `2`. Non-UTF-8 payload bytes accepted by `check` are preserved byte for byte.
+
+```sh
+typify fmt languages.typify --check
+typify fmt languages.typify Catalog catalog.typify
+```
+
+Exit status: `0` when formatted or already canonical under `--check`, `1` when `--check` finds a difference or `check` reports errors in what was read, `2` on a usage error, an unreadable or unwritable file, or a blank-bearing comment prefix.
+
 ### `typify --version`
 
-Prints the reader's version and reader-source digest on one line, `1.0.0 sha256:` followed by 64 lowercase hexadecimal digits; with `--json` it prints `{"build": "sha256:...", "diagnostics": [], "version": "1.0.0"}`. The package version is the language version: each release reads one grammar, and there is no compatibility table.
+Prints the reader's version and reader-source digest on one line, `1.0.1 sha256:` followed by 64 lowercase hexadecimal digits; with `--json` it prints `{"build": "sha256:...", "diagnostics": [], "version": "1.0.1"}`. The package version is the language version: each release reads one grammar, and there is no compatibility table.
 
 ## Text mode and JSON
 

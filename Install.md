@@ -1,4 +1,4 @@
-As of v1.0.0
+As of v1.0.1
 
 Typify ships as one archive per supported platform on the [1.0.0 release](https://github.com/CMZN-Consulting/typify/releases/tag/v1.0.0) (for the source-only prerelease `v1.0.0-rc.1`, see [Build from source](#build-from-source)). Each archive unpacks to a directory `typify/` whose program is `typify/bin/typify` (`typify/bin/typify.exe` on Windows). Beside `typify/bin/` it holds `typify/share/typify.typify`, the meta language's own declaration, which `typify check typify/share/typify.typify --json` checks (`typify emit Typify` prints that language's grammar as JSON; see [Emission](Emission)), `typify/LICENSE.md`, which carries Typify's license and the notices for Unicode 17.0 data, the Racket CS 9.3 runtime and any embedded native library inside the archive, and `typify/MANIFEST.txt`. On Linux it also holds `typify/lib/plt/racketcs-9.3`, the runtime file the program starts from (`typify/lib/`, where an archive has one, belongs to the program and stays beside `typify/bin/`). There is no Racket to install: the program runs from the files under `typify/`, on the platforms below.
 

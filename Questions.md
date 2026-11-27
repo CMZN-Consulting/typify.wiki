@@ -1,4 +1,4 @@
-As of v1.0.0
+As of v1.0.1
 
 Every language accepts one reserved line, the question `? : <word>`. The reader answers with Typify lines that say what the word is in that language. Someone who has never seen the language, a person or a model, can learn it this way, one word at a time.
 

@@ -1,4 +1,4 @@
-As of v1.0.0
+As of v1.0.1
 
 A rule rewrites one term into a sequence of terms. The forms of a language build terms (see [Terms and counts](Terms-and-counts)); rules rewrite those terms, step by step, into primitive terms, which a host executes (see [Primitives and state](Primitives-and-state)). `typify plan` applies the rules to every program and prints the result with its predicted state.
 

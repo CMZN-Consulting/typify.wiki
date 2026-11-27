@@ -1,4 +1,4 @@
-As of v1.0.0
+As of v1.0.1
 
 The reader reports every problem it finds as a diagnostic. A diagnostic is one native JSON document: it follows SARIF's structure, and its fields have plain names. The text a terminal shows, SARIF and GitHub annotations are projections of that document, and its conversion to the Language Server Protocol (LSP) is given below, under [Conversion to LSP](#conversion-to-lsp).
 

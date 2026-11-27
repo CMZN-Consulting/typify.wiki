@@ -1,4 +1,4 @@
-As of v1.0.0
+As of v1.0.1
 
 A primitive is a term that a host executes, unless it is declared a state primitive (see [Effects outside the model](#effects-outside-the-model)). In a body that declares a primitive, every constructor is a primitive, is rewritten by a rule, or is declared `fact : <constructor>` (see [Declaration-time checks](Rules-and-plans#declaration-time-checks)), and rules rewrite every term that is neither a primitive nor a fact into primitive terms (see [Rules and plans](Rules-and-plans)). The primitives are therefore all a host has to carry out: a host implements its primitives and nothing else. In a body that declares no primitive, every constructor is a fact and its `does` builds data, as in the Catalog (see [Terms and counts](Terms-and-counts)).
 

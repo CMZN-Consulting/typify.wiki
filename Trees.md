@@ -1,4 +1,4 @@
-As of v1.0.0
+As of v1.0.1
 
 Some languages keep their programs in a directory tree, at paths that follow a pattern. Such a language declares where its programs live, and `typify tree` reads the whole tree in one call and returns one model of it: one line per program, or, with `--json`, one JSON document.
 
