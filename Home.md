@@ -8,7 +8,7 @@ As of v1.0.1
 
 ## Getting started
 
-- [Install](Install) — standalone native archives, OCI packages, SLSA attestations, and manifest verification
+- [Install](Install) — standalone native archives, OCI packages, Sigstore build-provenance attestations, and manifest verification
 - [Examples](Examples) — complete worked languages and programs
 - [Command line](Command-line) — `check`, `ask`, `emit`, exit statuses, and `--json` output
 

@@ -371,6 +371,8 @@ Prints the grammar of the meta language, the language that declaration files are
 
 ### `typify fmt DECLARATIONS [LANGUAGE PROGRAM] [--write | --check]`
 
+*(Added in source tag `v1.0.1`; while prebuilt archives on [Install](Install) remain at `v1.0.0`, `typify fmt` requires building `v1.0.1` or newer from source.)*
+
 Prints an accepted declarations file or program in canonical form on standard output, replaces the file in place with `--write`, or checks whether its bytes are already canonical with `--check` (exiting `0` when canonical, or `1` and printing `<path>:<line>: not in canonical form` at the first line that differs). It takes neither `--json` nor a diagnostic projection flag. A text that `check` refuses gets `check`'s diagnostics on standard error and `check`'s exit status (`1` or `2`), with empty standard output and no file written (`N_CLASS_EMPTY` notes are suppressed). A program whose governing body declares a comment prefix containing a space or horizontal tab is refused with exit status `2`. Non-UTF-8 payload bytes accepted by `check` are preserved byte for byte.
 
 ```sh
