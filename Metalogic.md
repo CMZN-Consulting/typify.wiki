@@ -85,7 +85,7 @@ No project-specific `axiom` or `opaque` declarations exist anywhere in `lean/`. 
 
 ## How to reproduce the check
 
-With Racket 9.3 CS and Lean `v4.36.0` on `PATH` (if Lean is managed by `elan` with no default toolchain configured, `scripts/metalogic-check.py` invokes `lean --version` from the repository root, which has no `lean-toolchain` file; put the `v4.36.0` toolchain's `bin/` directory ahead of `elan`'s proxy on `PATH`, or pass `--lean-bin /path/to/v4.36.0/bin`):
+With Racket 9.3 CS and Lean `v4.36.0` on `PATH` (if Lean is managed by `elan` with no default toolchain configured, `scripts/metalogic-check.py` invokes `lean --version` in the current directory (the repository root in the commands below), which has no `lean-toolchain` file; put the `v4.36.0` toolchain's `bin/` directory ahead of `elan`'s proxy on `PATH`, or pass `--lean-bin /path/to/v4.36.0/bin`):
 
 ```sh
 cd lean && lake build
