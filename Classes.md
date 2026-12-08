@@ -156,7 +156,7 @@ An `example` line is checked against the form above it when the declaration is r
 
 ## The delimiter check
 
-At declaration time the reader checks, as an emptiness test on the product automaton, that no class can hold the literal that follows its placeholder in a form. If some member of the class contains that literal, the declaration is rejected with the code `E_CLASS_OVERLAP`.
+At declaration time the reader checks, as an emptiness test on the product automaton (`class-delimiter-witness`), that for every member `u` of a placeholder's class, the literal `sep` that follows it in a form does not occur in `u ++ sep` before `|u|`. If some member contains `sep` or ends with a suffix that joins with a prefix of `sep` to form `sep` (for example, member `"a="` before `"=="`), the declaration is rejected with the code `E_CLASS_OVERLAP`.
 
 A grammar accepts a line if any way of cutting it into captures fits the classes. The reader never backtracks, so it takes one cut. When a capture can hold the literal that ends it, the reader and a grammar built from the same classes can disagree about a line.
 
