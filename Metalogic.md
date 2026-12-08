@@ -93,11 +93,16 @@ cd ..
 python3 -B scripts/metalogic-check.py --mode ci --repo-dir .
 ```
 
-To verify the full page-to-proof correspondence and link inventory against a checkout of this wiki (default branch `master`) at the tagged commit (`v1.0.1`, whose commit SHA the law pages' `Statement` and `Proof` links pin), pass `--source-ref v1.0.1` (or check out tag `v1.0.1`); on a checkout of `main` ahead of `v1.0.1` where `lean/`, `src/`, and `test/metalogic-conformance.json` match `v1.0.1`, use `--mode rehearsal`:
+To verify the full page-to-proof correspondence and link inventory against a checkout of this wiki (default branch `master`; cloned as `../typify.wiki` by `git clone https://github.com/CMZN-Consulting/typify.wiki.git`) for the tagged `typify` commit `v1.0.1` (whose commit SHA the law pages' `Statement` and `Proof` links pin), pass `--source-ref v1.0.1` (or check out tag `v1.0.1`):
 
 ```sh
-python3 -B scripts/metalogic-check.py --mode full --source-ref v1.0.1 --repo-dir . --wiki-dir ../typify-wiki
-python3 -B scripts/metalogic-check.py --mode rehearsal --repo-dir . --wiki-dir ../typify-wiki
+python3 -B scripts/metalogic-check.py --mode full --source-ref v1.0.1 --repo-dir . --wiki-dir ../typify.wiki
+```
+
+On a checkout of `main` ahead of `v1.0.1` where `lean/`, `src/`, and `test/metalogic-conformance.json` still match `v1.0.1` (`--mode rehearsal` exists on `main`, not at tag `v1.0.1`), run:
+
+```sh
+python3 -B scripts/metalogic-check.py --mode rehearsal --repo-dir . --wiki-dir ../typify.wiki
 ```
 
 In CI, the job `Lean / zero sorry` runs `scripts/metalogic-check.py --mode ci` on pull requests and on `main`. On the packaged release candidate, before tag attestation, the release-blocking job `Lean / zero sorry` runs `--mode full` against a checkout of this wiki, so a release fails when a law page's formula or links differ from its tagged source.
