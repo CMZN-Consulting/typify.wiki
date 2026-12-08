@@ -108,7 +108,14 @@ gh attestation verify typify/MANIFEST.txt --bundle typify-v1.0.0.bundle.json --r
   --signer-workflow CMZN-Consulting/typify/.github/workflows/release.yml --source-ref refs/tags/v1.0.0
 ```
 
-With `--bundle FILE`, `gh attestation verify` needs no GitHub sign-in (and `--repo` is compared only to the repository names recorded in the attestation's certificate at signing).
+With `--bundle FILE`, `gh attestation verify` needs no GitHub sign-in (and `--repo` is compared only to the repository names recorded in the attestation's certificate at signing). Without `gh`, the same downloaded bundle verifies with [Cosign](https://docs.sigstore.dev/cosign/system_config/installation/) (v3):
+
+```sh
+cosign verify-blob-attestation --bundle typify-v1.0.0.bundle.json --new-bundle-format \
+  --certificate-identity https://github.com/CMZN-Consulting/typify/.github/workflows/release.yml@refs/tags/v1.0.0 \
+  --certificate-oidc-issuer https://token.actions.githubusercontent.com \
+  --type https://slsa.dev/provenance/v1 typify-linux-x86_64.tar.gz
+```
 
 ### Check a signed tag (unsigned in 1.0.x)
 
