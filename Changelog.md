@@ -1,12 +1,14 @@
 As of v1.0.1
 
-The wiki is stamped per tag: the first line of every page except Home names the release it describes.
+The wiki is stamped per tag: the first line of every page except Home names the source tag it describes.
 
-## 1.0.1
+## 1.0.1 (source tag)
+
+`v1.0.1` is a source tag with no GitHub Release or prebuilt binary archives; shipped archives on [Install](Install) remain at `v1.0.0`.
 
 - `typify fmt DECLARATIONS [LANGUAGE PROGRAM] [--write | --check]` formats an accepted declarations file or program in canonical form, rewrites it in place with `--write`, or reports the first non-canonical line with `--check`, while preserving every reading command's output byte for byte. See [Command line](Command-line).
 - [Ontology representation](Metalogic-Ontology) is proved in Lean 4 (`v4.36.0`, zero `sorry`) for every well-formed finite vocabulary of individual names, unary class symbols, and directed binary relation symbols (`OntologyVocabularyLaw`), with the 1.0.0 dialect derived at the witness vocabulary `v_wit` and equivalences standing under implications parenthesised in the reflected display formula.
-- The release workflow's `Lean / zero sorry` job checks out this wiki and runs `scripts/metalogic-check.py --mode full` before tag attestation, verifying every law page's formula and source links against the tagged commit.
+- The release workflow's `Lean / zero sorry` job checks out this wiki and runs `scripts/metalogic-check.py --mode full` before tag attestation when a release is built, verifying every law page's formula and source links against the tagged commit.
 
 ## 1.0.0
 
