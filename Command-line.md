@@ -7,7 +7,7 @@ The reader is one executable, `typify`. The examples on this page call it `typif
 ```sh
 typify check DECLARATIONS
 typify check DECLARATIONS --bounds
-typify check DECLARATIONS LANGUAGE PROGRAM [--facts FILE]
+typify check DECLARATIONS LANGUAGE PROGRAM [--bounds] [--facts FILE]
 typify tree DECLARATIONS ROOT [--facts FILE]
 typify plan DECLARATIONS ROOT [--facts FILE]
 typify plan DECLARATIONS LANGUAGE PROGRAM [--facts FILE]
@@ -117,7 +117,7 @@ Exit status: `0` when the file is clean, `1` when anything in it fails, `2` on a
 
 ### `typify check DECLARATIONS --bounds`
 
-Reports the derived work bounds of two declaration-time checks: the emptiness test of the [delimiter check](Classes#the-delimiter-check), and the check that a body's forms do not overlap. Both may run the product of a class's automaton and its length counter symbolically; see [Caps](Classes#caps). In text mode the report is one entry per line. With `--json`, when the check succeeds it is one object, `{"ok": true, "bounds": {...}, "diagnostics": [...]}`, whose `bounds` member is an object (on a failing check `bounds` is omitted: `{"ok": false, "terms": [], "diagnostics": [...]}`, or `{"ok": false, "diagnostics": [...]}` on `E_USAGE`): each declared cap of each body, keyed `Language.cap` even when the file holds one body, such as `Catalog.length`, the effective caps a body leaves at their defaults included, each constructor's fuel cap, keyed `Language.constructor.fuel`, and each host guard, by its own name, each with `{"limit": n}`; and, when any body has rules, `c` and `k`, as in the `bound` member of `check --json`, each a plain integer and the maximum over all the bodies:
+Reports the derived work bounds of two declaration-time checks: the emptiness test of the [delimiter check](Classes#the-delimiter-check), and the check that a body's forms do not overlap. Both may run the product of a class's automaton and its length counter symbolically; see [Caps](Classes#caps). In text mode the report is one entry per line. With `--json`, when the check succeeds it is one object, `{"ok": true, "bounds": {...}, "diagnostics": [...]}`, whose `bounds` member is an object (on a failing check `bounds` is omitted: `{"ok": false, "terms": [], "diagnostics": [...]}`, or `{"ok": false, "diagnostics": [...]}` on `E_USAGE`): each declared cap of each body, keyed `Language.cap` even when the file holds one body, such as `Catalog.length`, the effective caps a body leaves at their defaults included, each constructor's fuel cap, keyed `Language.constructor.fuel`, and each host guard, by its own name, each with `{"limit": n}`; and, when any body has rules, `c` and `k`, as in the `bound` member of `check --json`, each a plain integer and the maximum over all the bodies. `--bounds` is also accepted on the one-program form (`typify check DECLARATIONS LANGUAGE PROGRAM --bounds [--json]`): on a passing program it returns that single validated language's `bounds` and `diagnostics` and omits `terms` (and `bound`):
 
 ```sh
 typify check languages.typify --bounds
@@ -132,7 +132,7 @@ The report also lists the host's own guards, by the host's own names, such as `t
 
 Checks a program against a language. The reader builds the program's meaning, the list of its lines' terms in order followed by its defaulted terms, checks each term against its constructor's signature, and checks every `count`. When the program holds no term of a constructor, by any form, every `default` line of that constructor's forms is added, in declaration order, after the program's own terms, with an origin of kind `default`; one present line of the constructor suppresses them all. Defaults are added before the `count` check, so a default satisfies `count = 1`. See [Terms and counts](Terms-and-counts#default).
 
-This form accepts `--facts FILE` and ignores it, without opening the file: `check` never reads a fact, and the `E_USAGE` for a missing `--facts` is the one-program `plan`'s alone; see [Synopsis](#synopsis). When the language has a `file` line, the reader binds its [template placeholders](Trees#template-placeholders-in-terms) by matching the program's path, as given on the command line, against the template; a path that does not match is `E_USAGE`, with the path as `actual`.
+This form accepts `--facts FILE` and ignores it, without opening the file: `check` never reads a fact, and the `E_USAGE` for a missing `--facts` is the one-program `plan`'s alone; see [Synopsis](#synopsis). When the language has a `file` line, the reader binds its [template placeholders](Trees#template-placeholders-in-terms) by matching the program's path, as given on the command line, against the template; a path that does not match (including an absolute path or a leading `./` prefix against a root-relative template such as `catalog.typify`) is `E_USAGE` (exit status `2`), with the path as `actual`. A language without a `file` line accepts an absolute `PROGRAM` path.
 
 In text mode, `check` prints diagnostics only, and nothing when there is no diagnostic; a note is printed although the exit status stays 0. `typify check languages.typify Catalog catalog.typify` prints nothing and exits with status `0`. With `--json`:
 
