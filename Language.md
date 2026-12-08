@@ -107,7 +107,7 @@ Grouping is written inside a pattern, and a run of letters is `letter+`. A class
 
 ## Bodies
 
-A body opens with `declare : <Name>` and closes with `end!`. Its lines are the meta forms below, grouped by the page that owns them. A body may not declare a class, term, primitive or cell under the name of a library function, a built-in class or a meta class (see [Reserved names](Classes#reserved-names)): such a line is refused with `E_DECLARATION`, its `data.kind` being `duplicate` and its `actual` the name. The same holds for a body named `Typify`, the meta body's name, and for a form with the verb `?`, which the meta body alone declares, unless the declaration file's text is the reader's own meta source, byte for byte, which is the meta body itself (see [Questions](Questions#asking-the-meta-language)).
+A body opens with `declare : <Name>` and closes with `end!`. Its lines are the meta forms below, grouped by the page that owns them. A body may not declare a class, term, primitive or cell under the name of a library function, a built-in class or a meta class, nor a `term` or `primitive` constructor named `if`, `each` or `context` (see [Reserved names](Classes#reserved-names)): such a line is refused with `E_DECLARATION`, its `data.kind` being `duplicate` and its `actual` the name. The same holds for a body named `Typify`, the meta body's name, and for a form with the verb `?`, which the meta body alone declares, unless the declaration file's text is the reader's own meta source, byte for byte, which is the meta body itself (see [Questions](Questions#asking-the-meta-language)).
 
 ### The body
 
