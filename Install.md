@@ -104,7 +104,12 @@ Without `--bundle`, `gh` has to be signed in to GitHub (`gh auth login`, or a to
 curl -fsSL https://github.com/CMZN-Consulting/typify/attestations/71852820/download -o typify-v1.0.0.bundle.json
 gh attestation verify typify-linux-x86_64.tar.gz --bundle typify-v1.0.0.bundle.json --repo CMZN-Consulting/typify \
   --signer-workflow CMZN-Consulting/typify/.github/workflows/release.yml --source-ref refs/tags/v1.0.0
-gh attestation verify typify/MANIFEST.txt --bundle typify-v1.0.0.bundle.json --repo CMZN-Consulting/typify \
+```
+
+From the directory that holds `typify/` (after unpacking into `typify-install`), check the manifest with the same downloaded bundle:
+
+```sh
+gh attestation verify typify/MANIFEST.txt --bundle ../typify-v1.0.0.bundle.json --repo CMZN-Consulting/typify \
   --signer-workflow CMZN-Consulting/typify/.github/workflows/release.yml --source-ref refs/tags/v1.0.0
 ```
 
