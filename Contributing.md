@@ -103,4 +103,4 @@ The release workflow's `docs` job (`scripts/docs-smoke.sh`) is required before a
 - `typify --version`, `typify check typify/share/typify.typify --json`, and the Catalog example extracted from `README.md` with the unpacked `typify/bin` on `PATH`;
 - the four tampered canary archives, requiring both the archive-hash check and the extracted tree check to refuse every one.
 
-Every wiki page except Home opens with the tag stamp line, `As of v1.0.1` for the `v1.0.1` source tag.
+Every wiki page opens with the tag stamp line, `As of v1.0.1` for the `v1.0.1` source tag.

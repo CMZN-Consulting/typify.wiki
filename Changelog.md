@@ -1,6 +1,6 @@
 As of v1.0.1
 
-The wiki is stamped per tag: the first line of every page except Home names the source tag it describes.
+The wiki is stamped per tag: the first line of every page names the source tag it describes.
 
 ## 1.0.1 (source tag)
 
