@@ -288,7 +288,7 @@ The column minus one would give 11 for the end, which would cut the capture shor
 | --- | --- |
 | `0` | Clean. |
 | `1` | Errors were found. |
-| `2` | A usage error, `E_USAGE`, or a file that could not be read, or not as what it must be, `E_FILE`. |
+| `2` | A usage error, `E_USAGE`, or a file that could not be read, or not as what it must be, `E_FILE` (except on `emit`, where any non-`E_USAGE` failure exits `1`). |
 
 Notes never change the exit status: a run whose only diagnostics are notes, such as `N_CLASS_EMPTY`, exits with status 0.
 

@@ -363,7 +363,7 @@ typify emit languages.typify Catalog --gbnf
 
 The first command prints Catalog's JSON grammar and the second its GBNF text. Emission shows both: [The JSON grammar](Emission#the-json-grammar) gives Catalog's JSON grammar as printed, with its top-level members, its class nodes and its form fields, and [The GBNF text](Emission#the-gbnf-text) gives the readable structure of Catalog's GBNF rules and what the printed text adds to it.
 
-Exit status: `0` clean, `1` on errors in what was read, a failed declaration included, `2` on a usage error, `--gbnf` with `--json` among them, or an unreadable file.
+Exit status: `0` clean, `1` on any non-usage failure, including a failed declaration or an unreadable file (`E_FILE`), and `2` on a usage error (`E_USAGE`), `--gbnf` with `--json` among them.
 
 ### `typify emit Typify`
 
@@ -396,7 +396,7 @@ Every diagnostic is one native JSON document. In text mode a command prints the 
 | ------ | ------------------------------------------------------------ |
 | `0`    | Clean.                                                       |
 | `1`    | Errors in what was read.                                     |
-| `2`    | A usage error (`E_USAGE`), an unknown command included, or an unreadable file (`E_FILE`). |
+| `2`    | A usage error (`E_USAGE`), an unknown command included, or an unreadable file (`E_FILE`) except on `emit`, where any non-`E_USAGE` failure exits `1`. |
 
 Notes, the diagnostics of severity `note` such as `N_CLASS_EMPTY`, never change the exit status.
 
