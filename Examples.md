@@ -53,7 +53,7 @@ The declaration file has a different name from the program file on purpose: `tre
 typify check languages.typify
 ```
 
-With one file, `check` checks the declarations alone. Among its checks: no class can hold the literal that follows its placeholder in a form, so `category` can never take in the `=`; every `does` builds a term of a declared constructor with arguments of the declared classes; and every `example` fits its form and builds its term, the classes of its captures included. In text mode `check` prints diagnostics only, so a declaration with no diagnostic, as this one, prints nothing and exits with status 0; a note, such as `N_CLASS_EMPTY`, is printed and leaves the exit status at 0. See [Command line](Command-line).
+With one file, `check` checks the declarations alone. Among its checks: no class can contain or boundary-overlap the literal that follows its placeholder in a form, so `category` can never take in the `=`; every `does` builds a term of a declared constructor with arguments of the declared classes; and every `example` fits its form and builds its term, the classes of its captures included. In text mode `check` prints diagnostics only, so a declaration with no diagnostic, as this one, prints nothing and exits with status 0; a note, such as `N_CLASS_EMPTY`, is printed and leaves the exit status at 0. See [Command line](Command-line).
 
 ### The program file
 
