@@ -85,7 +85,7 @@ No project-specific `axiom` or `opaque` declarations exist anywhere in `lean/`. 
 
 ## How to reproduce the check
 
-With Racket 9.3 CS and Lean `v4.36.0` on `PATH`:
+With Racket 9.3 CS and Lean `v4.36.0` on `PATH` (if Lean is managed by `elan` with no default toolchain configured, `scripts/metalogic-check.py` invokes `lean --version` from the repository root, which has no `lean-toolchain` file; put the `v4.36.0` toolchain's `bin/` directory ahead of `elan`'s proxy on `PATH`, or pass `--lean-bin /path/to/v4.36.0/bin`):
 
 ```sh
 cd lean && lake build
@@ -93,7 +93,7 @@ cd ..
 python3 -B scripts/metalogic-check.py --mode ci --repo-dir .
 ```
 
-To verify the full page-to-proof correspondence and link inventory against a checkout of this wiki at the tagged commit (`v1.0.1`, whose commit SHA the law pages' `Statement` and `Proof` links pin), pass `--source-ref v1.0.1` (or check out tag `v1.0.1`); on a checkout of `main` ahead of `v1.0.1` where `lean/`, `src/`, and `test/metalogic-conformance.json` match `v1.0.1`, use `--mode rehearsal`:
+To verify the full page-to-proof correspondence and link inventory against a checkout of this wiki (default branch `master`) at the tagged commit (`v1.0.1`, whose commit SHA the law pages' `Statement` and `Proof` links pin), pass `--source-ref v1.0.1` (or check out tag `v1.0.1`); on a checkout of `main` ahead of `v1.0.1` where `lean/`, `src/`, and `test/metalogic-conformance.json` match `v1.0.1`, use `--mode rehearsal`:
 
 ```sh
 python3 -B scripts/metalogic-check.py --mode full --source-ref v1.0.1 --repo-dir . --wiki-dir ../typify-wiki
