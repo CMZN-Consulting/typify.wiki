@@ -82,7 +82,7 @@ Both hashes are subjects of the release's build-provenance attestation, and both
 
 ### Check the attestation
 
-With the GitHub CLI (`gh`), check the archive, requiring this repository's release workflow and the release tag:
+With the [GitHub CLI](https://cli.github.com/) (`gh`), check the archive, requiring this repository's release workflow and the release tag:
 
 ```sh
 gh attestation verify typify-linux-x86_64.tar.gz --repo CMZN-Consulting/typify \
@@ -98,7 +98,17 @@ gh attestation verify typify/MANIFEST.txt --repo CMZN-Consulting/typify \
 
 For another version, change `refs/tags/v1.0.0` to that version's tag. If you have independently pinned the release commit, add `--source-digest COMMIT`. The command computes the file's sha256, finds the build-provenance attestations for that digest, checks their signatures, and checks that their certificate names `CMZN-Consulting/typify`, `.github/workflows/release.yml` and the tag (`--repo` alone would accept an attestation from any workflow of the repository). It exits with status 0 when that holds and fails on an altered file, another repository, another workflow or another ref. Add `--format json` to print the verified statement and certificate fields, including `sourceRepositoryDigest` and `buildSignerURI`.
 
-`gh` has to be signed in to GitHub (`gh auth login`, or a token in `GH_TOKEN`). Without a sign-in and without `--bundle`, the command stops before it checks anything, with exit status 4. A bundle saved earlier by `gh attestation download` (which itself needs a sign-in), given with `--bundle FILE`, is checked without a sign-in, with `--repo` compared only to the repository names recorded in the attestation's certificate at signing.
+Without `--bundle`, `gh` has to be signed in to GitHub (`gh auth login`, or a token in `GH_TOKEN`); without a sign-in and without `--bundle`, the command stops before it checks anything, with exit status 4. To verify without a GitHub login, download the public SLSA build-provenance bundle linked on the repository's [attestations page](https://github.com/CMZN-Consulting/typify/attestations) (for `v1.0.0`, attestation `71852820` covers all four platform archives and their `MANIFEST.txt` files) and pass it with `--bundle`:
+
+```sh
+curl -fsSL https://github.com/CMZN-Consulting/typify/attestations/71852820/download -o typify-v1.0.0.bundle.json
+gh attestation verify typify-linux-x86_64.tar.gz --bundle typify-v1.0.0.bundle.json --repo CMZN-Consulting/typify \
+  --signer-workflow CMZN-Consulting/typify/.github/workflows/release.yml --source-ref refs/tags/v1.0.0
+gh attestation verify typify/MANIFEST.txt --bundle typify-v1.0.0.bundle.json --repo CMZN-Consulting/typify \
+  --signer-workflow CMZN-Consulting/typify/.github/workflows/release.yml --source-ref refs/tags/v1.0.0
+```
+
+With `--bundle FILE`, `gh attestation verify` needs no GitHub sign-in (and `--repo` is compared only to the repository names recorded in the attestation's certificate at signing).
 
 ### Check a signed tag (unsigned in 1.0.x)
 
